@@ -1,0 +1,28 @@
+name: Deploy Showcase to ShipStatic
+
+on:
+  push:
+    branches: ["main"]
+    paths:
+      - "index.html"
+      - ".github/workflows/shipstatic_deploy.yml"
+  workflow_dispatch:
+
+concurrency:
+  group: shipstatic-hub-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Assemble static dist bundle
+        run: |
+          mkdir -p dist
+          cp index.html dist/index.html
+      - name: Deploy to ShipStatic
+        if: ${{ secrets.SHIPSTATIC_TOKEN != '' }}
+        env:
+          SHIPSTATIC_TOKEN: ${{ secrets.SHIPSTATIC_TOKEN }}
+        run: npx -y @shipstatic/ship ./dist
