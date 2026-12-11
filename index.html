@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>XENO &amp; XPv4 — Zero-Materialization Inference &amp; Pruning Engine</title>
+<style>
+  :root { --bg: #0b0f17; --card: #131a26; --border: #233044; --text: #e6edf3; --muted: #8b949e; --accent: #38bdf8; --green: #34d399; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; padding: 2rem 1rem; }
+  .wrap { max-width: 960px; margin: 0 auto; }
+  header { text-align: center; padding: 3rem 0 2rem; border-bottom: 1px solid var(--border); }
+  h1 { font-size: 2.2rem; letter-spacing: -0.02em; margin-bottom: 0.75rem; }
+  .sub { color: var(--muted); max-width: 680px; margin: 0 auto 1.5rem; }
+  .cta { display: inline-block; background: var(--accent); color: #05101c; font-weight: 700; padding: 0.8rem 1.6rem; border-radius: 8px; text-decoration: none; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.25rem; margin: 2.5rem 0; }
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 1.5rem; }
+  .card h2 { font-size: 1.15rem; margin-bottom: 0.5rem; color: var(--accent); }
+  .price { font-size: 1.6rem; font-weight: 700; color: var(--green); margin: 0.5rem 0; }
+  table { width: 100%; border-collapse: collapse; margin: 2rem 0; background: var(--card); border-radius: 10px; overflow: hidden; }
+  th, td { padding: 0.85rem 1rem; border-bottom: 1px solid var(--border); text-align: left; font-size: 0.95rem; }
+  th { color: var(--muted); font-weight: 600; }
+  footer { text-align: center; color: var(--muted); font-size: 0.85rem; margin-top: 3rem; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>XENO &amp; XPv4 Native Runtime</h1>
+    <p class="sub">Compress-Once, Decode-at-Compute: Bit-exact C99/AVX2 zero-materialization GEMV kernels and certified dual-bound vector pruning with zero dynamic allocation.</p>
+    <a class="cta" href="https://ko-fi.com/bahira" target="_blank" rel="noopener">Get Commercial Packs &amp; Audits on Ko-fi</a>
+  </header>
+  <table>
+    <thead><tr><th>Pipeline / Workload</th><th>Baseline DRAM</th><th>XENO / XPv4 Native</th><th>Gain</th></tr></thead>
+    <tbody>
+      <tr><td>128 MiB Compressed GEMV (Intel AVX2)</td><td>104.48 ms</td><td>20.77 ms (In-Register)</td><td><strong>5.0x Latency</strong></td></tr>
+      <tr><td>BF16 Model Weight Footprint</td><td>100% BF16</td><td>66.3% (Bit-Exact tANS/Top-7)</td><td><strong>-33.7% VRAM</strong></td></tr>
+      <tr><td>High-Dim Top-K Vector Search</td><td>Brute-Force Scan</td><td>Dual-Bound UB_box &cap; UB_ball</td><td><strong>Zero-Rebuild</strong></td></tr>
+    </tbody>
+  </table>
+  <div class="grid">
+    <div class="card">
+      <h2>Starter Pack — Audit CLI</h2>
+      <div class="price">Free / Open</div>
+      <p>Scan safetensors shapes, estimate XENO compression ratios, and run C99/AVX2 parity checks via <code>bahira/xeno-audit-cli</code>.</p>
+    </div>
+    <div class="card">
+      <h2>Pro Pack — Runtime Headers</h2>
+      <div class="price">Ko-fi Digital</div>
+      <p>Production C99/AVX2/NEON headers (<code>xl_v04.h</code>), fused GEMV kernels, and XPv4 dual-bound pruning primitives.</p>
+    </div>
+    <div class="card">
+      <h2>Enterprise — Custom Integration</h2>
+      <div class="price">Consulting</div>
+      <p>End-to-end model compression, custom CUDA/Triton/WGSL codegen, and hardware-specific inference optimization.</p>
+    </div>
+  </div>
+  <footer>Built by Romain Abdel-Aal &bull; Repositories: <a href="https://github.com/bahira/xeno-lang" style="color:var(--accent)">xeno-lang</a> &bull; <a href="https://github.com/bahira/xeno-audit-cli" style="color:var(--accent)">xeno-audit-cli</a></footer>
+</div>
+</body>
+</html>
