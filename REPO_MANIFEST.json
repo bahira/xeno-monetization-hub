@@ -1,0 +1,11 @@
+{
+  "name": "xeno-monetization-hub",
+  "owner": "bahira",
+  "visibility": "public",
+  "role": "Commercial showcase, interactive XENO/XPv4 benchmark hub, and enterprise licensing/Ko-fi portal",
+  "public_urls": {
+    "github_repo": "https://github.com/bahira/xeno-monetization-hub",
+    "zenodo_omega_inference": "https://doi.org/10.5281/zenodo.25119792"
+  },
+  "key_files": ["index.html", ".github/workflows/showcase.yml"]
+}
