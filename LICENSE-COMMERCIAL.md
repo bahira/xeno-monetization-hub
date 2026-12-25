@@ -1,12 +1,23 @@
-# Commercial License — XENO / XPv4 / SuperSPEAR Ecosystem
+# Commercial services — xeno-monetization-hub
 
-This software is dual-licensed:
-1. **Open Source (AGPLv3):** Free for open-source projects, academic research, and personal evaluation.
-2. **Commercial License:** Required for proprietary/closed-source deployments, internal enterprise production workloads, or SaaS offerings that do not release full source under AGPLv3.
+## Open-source license
 
-## Pricing Tiers
-- **Express BF16 / C-AVX2 Audit:** 99 EUR ([Book via Ko-fi](https://ko-fi.com/bahira))
-- **Indie / Startup (< 10 engineers):** $499 / year per product
-- **Growth / Enterprise (Unlimited nodes & CPU/WASM/GPU targets):** $2,490 / year
+The source code in this repository is licensed under the MIT License.
+See [LICENSE](LICENSE). This file does not replace, restrict, or add
+conditions to that license.
 
-Portal & instant checkout: https://ko-fi.com/bahira | Contact: romain@xaartaz.com
+## Commercial services
+
+Commercial support and bespoke engineering are available by separate written
+agreement. Possible engagements include:
+
+- Express BF16 / C-AVX2 audits (€99 via https://ko-fi.com/bahira).
+- Indie / Startup and Enterprise custom integration, CUDA/WASM targets, and support.
+
+No paid plan or commercial agreement is required to use, modify, or distribute
+the MIT-licensed code, subject to the terms of the MIT License.
+
+For inquiries or sponsorship:
+
+- Ko-fi: https://ko-fi.com/bahira
+- Email: romain@levier-ia.fr
