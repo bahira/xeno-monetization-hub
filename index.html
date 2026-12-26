@@ -3,59 +3,112 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>XENO &amp; XPv4 — Zero-Materialization Inference &amp; Pruning Engine</title>
+<title>XENO, XPv4 &amp; SPEAR — Zero-Materialization Inference &amp; 24h Kernel Packs</title>
 <style>
-  :root { --bg: #0b0f17; --card: #131a26; --border: #233044; --text: #e6edf3; --muted: #8b949e; --accent: #38bdf8; --green: #34d399; }
+  :root { --bg: #0b0f17; --card: #131a26; --border: #233044; --text: #e6edf3; --muted: #8b949e; --accent: #38bdf8; --green: #34d399; --amber: #f4c170; }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body { font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; padding: 2rem 1rem; }
-  .wrap { max-width: 960px; margin: 0 auto; }
+  .wrap { max-width: 1020px; margin: 0 auto; }
   header { text-align: center; padding: 3rem 0 2rem; border-bottom: 1px solid var(--border); }
   h1 { font-size: 2.2rem; letter-spacing: -0.02em; margin-bottom: 0.75rem; }
-  .sub { color: var(--muted); max-width: 680px; margin: 0 auto 1.5rem; }
-  .cta { display: inline-block; background: var(--accent); color: #05101c; font-weight: 700; padding: 0.8rem 1.6rem; border-radius: 8px; text-decoration: none; }
-  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.25rem; margin: 2.5rem 0; }
-  .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 1.5rem; }
-  .card h2 { font-size: 1.15rem; margin-bottom: 0.5rem; color: var(--accent); }
-  .price { font-size: 1.6rem; font-weight: 700; color: var(--green); margin: 0.5rem 0; }
-  table { width: 100%; border-collapse: collapse; margin: 2rem 0; background: var(--card); border-radius: 10px; overflow: hidden; }
-  th, td { padding: 0.85rem 1rem; border-bottom: 1px solid var(--border); text-align: left; font-size: 0.95rem; }
+  .sub { color: var(--muted); max-width: 720px; margin: 0 auto 1.5rem; }
+  .cta-row { display: flex; gap: 0.75rem; justify-content: center; flex-wrap: wrap; }
+  .cta { display: inline-block; background: var(--accent); color: #05101c; font-weight: 700; padding: 0.8rem 1.5rem; border-radius: 8px; text-decoration: none; }
+  .cta.sec { background: transparent; color: var(--text); border: 1px solid var(--border); }
+  h2.sec-title { margin-top: 2.5rem; font-size: 1.35rem; color: var(--text); }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(225px, 1fr)); gap: 1.15rem; margin: 1.25rem 0 2rem; }
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 1.4rem; display: flex; flex-direction: column; gap: 0.5rem; }
+  .card h3 { font-size: 1.08rem; color: var(--accent); }
+  .card.spear h3 { color: var(--amber); }
+  .price { font-size: 1.55rem; font-weight: 700; color: var(--green); }
+  .card a.buy { margin-top: auto; display: inline-block; padding-top: 0.65rem; font-weight: 600; color: var(--amber); text-decoration: none; }
+  table { width: 100%; border-collapse: collapse; margin: 1.5rem 0; background: var(--card); border-radius: 10px; overflow: hidden; }
+  th, td { padding: 0.8rem 1rem; border-bottom: 1px solid var(--border); text-align: left; font-size: 0.92rem; }
   th { color: var(--muted); font-weight: 600; }
-  footer { text-align: center; color: var(--muted); font-size: 0.85rem; margin-top: 3rem; }
+  .note { color: var(--muted); font-size: 0.84rem; margin-top: 0.5rem; }
+  footer { text-align: center; color: var(--muted); font-size: 0.85rem; margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--border); }
+  footer a { color: var(--accent); text-decoration: none; }
 </style>
 </head>
 <body>
 <div class="wrap">
   <header>
-    <h1>XENO &amp; XPv4 Native Runtime</h1>
-    <p class="sub">Compress-Once, Decode-at-Compute: Bit-exact C99/AVX2 zero-materialization GEMV kernels and certified dual-bound vector pruning with zero dynamic allocation.</p>
-    <a class="cta" href="https://ko-fi.com/bahira" target="_blank" rel="noopener">Get Commercial Packs &amp; Audits on Ko-fi</a>
+    <h1>XENO, XPv4 &amp; SPEAR Native Kernels</h1>
+    <p class="sub">Bit-exact C99/AVX2 zero-materialization inference, certified dual-bound vector pruning, and 24-hour closed-form kernel sprints with strict IEEE parity proofs and 0-import WASM32 SIMD128 modules.</p>
+    <div class="cta-row">
+      <a class="cta" href="https://ko-fi.com/bahira" target="_blank" rel="noopener">Order Packs &amp; 24h Sprints on Ko-fi</a>
+      <a class="cta sec" href="https://bahira.github.io/superspear/#usecases" target="_blank" rel="noopener">Try Live WASM32 SIMD128 Bench ↗</a>
+    </div>
   </header>
+
   <table>
-    <thead><tr><th>Pipeline / Workload</th><th>Baseline DRAM</th><th>XENO / XPv4 Native</th><th>Gain</th></tr></thead>
+    <thead><tr><th>CI-Verified Workload</th><th>Baseline</th><th>Optimized</th><th>Measured Gain</th></tr></thead>
     <tbody>
+      <tr><td>SPEAR 4T Rust <code>evolve</code> (AMD EPYC 9V45)</td><td>344.1 ms (TS legacy)</td><td>8.6 ms wall (3.5 ms inner)</td><td><strong>40.06x</strong></td></tr>
+      <tr><td>BF16 / FP32 SiLU C99 (strict IEEE, no <code>-ffast-math</code>)</td><td>2.597 / 1.754 ns/el</td><td>0.181 / 0.247 ns/el</td><td><strong>14.32x / 7.11x</strong></td></tr>
+      <tr><td>0-Import WASM32 SIMD128 <code>f32x4</code> (307 B)</td><td>2.028 ns/el (in-WASM scalar)</td><td>0.519 ns/el (in-place)</td><td><strong>3.91x</strong> (2.99x w/ copy)</td></tr>
+      <tr><td>Learned CDF Index (4M skewed DRAM keys)</td><td>243.03 ns (<code>bsearch</code>)</td><td>45.40 ns (0 mismatches)</td><td><strong>5.35x</strong></td></tr>
+      <tr><td>SE(3) 3-Output CSE Fusion (Xeon 8573C)</td><td>11.8911 ns/el</td><td>1.0789 ns/el (24B→16B)</td><td><strong>11.02x</strong></td></tr>
       <tr><td>128 MiB Compressed GEMV (Intel AVX2)</td><td>104.48 ms</td><td>20.77 ms (In-Register)</td><td><strong>5.0x Latency</strong></td></tr>
-      <tr><td>BF16 Model Weight Footprint</td><td>100% BF16</td><td>66.3% (Bit-Exact tANS/Top-7)</td><td><strong>-33.7% VRAM</strong></td></tr>
-      <tr><td>High-Dim Top-K Vector Search</td><td>Brute-Force Scan</td><td>Dual-Bound UB_box &cap; UB_ball</td><td><strong>Zero-Rebuild</strong></td></tr>
     </tbody>
   </table>
+  <p class="note">Honest limits: under <code>-ffast-math</code> + <code>libmvec</code> AVX2 at 128 MiB R+W, SPEAR C99 narrows to <code>1.13x–1.63x</code> (bandwidth bound). GPU emitters (CUDA/Triton/WGSL) are static-checked only (<code>gpu_runtime=unverified</code>).</p>
+
+  <h2 class="sec-title">SPEAR — Ready in 24 Hours</h2>
+  <div class="grid">
+    <div class="card spear">
+      <h3>24h Kernel Sprint (C99 / BF16 / MCU)</h3>
+      <div class="price">&euro;490</div>
+      <p>1 hot-path function optimized &amp; delivered as <code>-std=c99 -Wall -Werror</code> (<code>-Wpedantic</code> for MCU) + parity report + before/after benchmark.</p>
+      <a class="buy" href="https://ko-fi.com/bahira" target="_blank" rel="noopener">Book on Ko-fi →</a>
+    </div>
+    <div class="card spear">
+      <h3>Pro 24-Kernel WASM32 SIMD128 Pack</h3>
+      <div class="price">&euro;39</div>
+      <p>6 Audio DSP, 6 Color/Shaders, 6 ML, 6 Math/Robotics 0-import <code>f32x4</code> modules + zero-alloc <code>AudioWorkletProcessor</code> + TS defs.</p>
+      <a class="buy" href="https://ko-fi.com/bahira" target="_blank" rel="noopener">Get Pack on Ko-fi →</a>
+    </div>
+    <div class="card spear">
+      <h3>Dataset Calibration (Index / 4-bit / Filter)</h3>
+      <div class="price">&euro;300+</div>
+      <p>Calibrated learned CDF index (<code>0</code> mismatches), LUT-free 4-bit dequantizer (+5.25 dB SQNR), or certified fast-reject filter (<code>0</code> FN).</p>
+      <a class="buy" href="mailto:romain@levier-ia.fr?subject=SPEAR%20Dataset%20Calibration">Email romain@levier-ia.fr →</a>
+    </div>
+    <div class="card spear">
+      <h3>Hosted / Self-Hosted MCP Server</h3>
+      <div class="price">&euro;19 / mo</div>
+      <p>AST-sandboxed HTTP JSON-RPC 2.0 MCP API (<code>discover</code>, <code>emit_fast</code>, <code>discover_bf16</code>) with Bearer keys &amp; quotas — or self-host via <code>Dockerfile.mcp</code>.</p>
+      <a class="buy" href="mailto:romain@levier-ia.fr?subject=SPEAR%20Hosted%20MCP">Request API Key →</a>
+    </div>
+  </div>
+
+  <h2 class="sec-title">XENO &amp; XPv4 Stack</h2>
   <div class="grid">
     <div class="card">
-      <h2>Starter Pack — Audit CLI</h2>
+      <h3>Starter Pack — Audit CLI</h3>
       <div class="price">Free / Open</div>
       <p>Scan safetensors shapes, estimate XENO compression ratios, and run C99/AVX2 parity checks via <code>bahira/xeno-audit-cli</code>.</p>
     </div>
     <div class="card">
-      <h2>Pro Pack — Runtime Headers</h2>
-      <div class="price">Ko-fi Digital</div>
-      <p>Production C99/AVX2/NEON headers (<code>xl_v04.h</code>), fused GEMV kernels, and XPv4 dual-bound pruning primitives.</p>
+      <h3>Express BF16 / C-AVX2 Audit</h3>
+      <div class="price">&euro;99</div>
+      <p>Fast audit of your model shapes, RAM/VRAM savings estimate, and SIMD/XPv4 pruning headroom via Ko-fi.</p>
     </div>
     <div class="card">
-      <h2>Enterprise — Custom Integration</h2>
+      <h3>Enterprise — Custom Integration</h3>
       <div class="price">Consulting</div>
       <p>End-to-end model compression, custom CUDA/Triton/WGSL codegen, and hardware-specific inference optimization.</p>
     </div>
   </div>
-  <footer>Built by Romain Abdel-Aal &bull; Repositories: <a href="https://github.com/bahira/xeno-lang" style="color:var(--accent)">xeno-lang</a> &bull; <a href="https://github.com/bahira/xeno-audit-cli" style="color:var(--accent)">xeno-audit-cli</a></footer>
+
+  <footer>
+    Built by Romain Abdel-Aal &bull;
+    <a href="https://github.com/bahira/superspear">superspear</a> &bull;
+    <a href="https://bahira.github.io/superspear/#services">Live Showcase</a> &bull;
+    <a href="https://github.com/bahira/xeno-lang">xeno-lang</a> &bull;
+    <a href="https://github.com/bahira/xeno-audit-cli">xeno-audit-cli</a> &bull;
+    <a href="mailto:romain@levier-ia.fr">romain@levier-ia.fr</a>
+  </footer>
 </div>
 </body>
 </html>
