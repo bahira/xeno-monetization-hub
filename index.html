@@ -102,28 +102,28 @@
     </div>
   </div>
 
-  <h2 class="sec-title">XL v2.5.0 / XENO-MIND — Auditable Optimization &amp; Verifiable Edge Scoring</h2>
+  <h2 class="sec-title">XL v2.6.0 / XENO-MIND — Auditable Optimization, SE(3) &amp; Verifiable Proofs</h2>
   <div class="grid">
     <div class="card">
       <h3>Auditable QUBO Optimization</h3>
-      <div class="price"><code>N&lt;=32</code> / <code>N&lt;=256</code></div>
-      <p>Certified branch-and-bound optimality for <code>N&lt;=32</code> (<code>xl_qubo_bnb.h</code>) and decomposition/LNS search up to <code>N&lt;=256</code> (<code>xl_qubo_decomp.h</code>).</p>
-      <a class="buy" href="https://pypi.org/project/xl-lang/2.5.0/" target="_blank" rel="noopener">PyPI xl-lang 2.5.0 ↗</a>
+      <div class="price"><code>10,058 B</code> · 0 imports</div>
+      <p>Certified branch-and-bound in-browser via <code>xeno_qubo_bnb.wasm</code> (<code>SIMD128</code>), plus <code>N&lt;=32</code> B&amp;B (<code>xl_qubo_bnb.h</code>) and <code>N&lt;=256</code> decomp/LNS (<code>xl_qubo_decomp.h</code>).</p>
+      <a class="buy" href="https://bahira.github.io/xeno-lang/xeno_qubo_solver.html" target="_blank" rel="noopener">Open QUBO Solver ↗</a>
     </div>
     <div class="card">
-      <h3>Verifiable Edge Scoring (PoT v2)</h3>
-      <div class="price">14.6 KiB · 0 imports</div>
-      <p>Fiat-Shamir Proof-of-Thought v2 scorer compiled to zero-import WASM (<code>xeno_pot_v2.wasm</code>) — runs directly in-browser with no external runtime dependencies.</p>
-      <a class="buy" href="https://bahira.github.io/xeno-lang/xeno_mind_demo.html" target="_blank" rel="noopener">Open Live PoT v2 Demo ↗</a>
+      <h3>Certified SE(3)+QUBO 3D Planner</h3>
+      <div class="price"><code>12/12</code> · 0 imports</div>
+      <p><code>runtime/xl_se3_planner.h</code> &amp; <code>xeno_se3_planner.wasm</code> (0-import WASM32 SIMD128, <code>K=500</code> <code>ortho=6.84e-15</code>) on Swiss Carbon/Copper zero-CDN Pages.</p>
+      <a class="buy" href="https://bahira.github.io/xeno-lang/xeno_se3_planner.html" target="_blank" rel="noopener">Open SE(3) Planner ↗</a>
     </div>
     <div class="card">
-      <h3>Zero-Dep CLI &amp; MCP Server</h3>
+      <h3>11-Tool MCP &amp; Lean 4 Proofs</h3>
       <div class="price"><code>xl-mind-mcp</code></div>
-      <p>Zero-dependency <code>xl-mind</code> CLI and <code>xl-mind-mcp</code> stdio MCP server (<code>2025-06-18</code>, 10 tools) exposing QUBO, Ed25519 auditable verticals, and PoT v2 workflows under MIT.</p>
-      <a class="buy" href="https://github.com/bahira/xeno-lang" target="_blank" rel="noopener">Source on GitHub ↗</a>
+      <p>Zero-dep stdio MCP (<code>2025-06-18</code>, 11 tools incl. <code>xl_mind_plan_se3</code>, <code>smithery.yaml</code>), <code>proofs/XenoMind.lean</code> (<code>Lean 4.16.0</code>, <code>65</code> thms, <code>0 sorry / 0 axiom / 0 Mathlib</code>), and offline pure-JS Ed25519 receipt verifier.</p>
+      <a class="buy" href="https://bahira.github.io/xeno-lang/xeno_receipt_verifier.html" target="_blank" rel="noopener">Ed25519 Verifier ↗</a>
     </div>
   </div>
-  <p class="note">Honest limits: certified exact optimality applies to <code>N&lt;=32</code> B&amp;B (<code>xl_qubo_bnb.h</code>); <code>N&lt;=256</code> (<code>xl_qubo_decomp.h</code>) uses decomposition/LNS rather than exhaustive proof. <code>xeno_pot_v2.wasm</code> is a <code>14.6 KiB</code> 0-import verifier; open-source code stays MIT.</p>
+  <p class="note">Honest limits: certified exact optimality applies to <code>N&lt;=32</code> B&amp;B (<code>xl_qubo_bnb.h</code>); <code>N&lt;=256</code> (<code>xl_qubo_decomp.h</code>) uses decomposition/LNS rather than exhaustive proof. <code>xeno_pot_v2.wasm</code> (<code>14.6 KiB</code>, <a href="https://bahira.github.io/xeno-lang/xeno_mind_demo.html">PoT v2 demo</a>) and <code>xeno_qubo_bnb.wasm</code> (<code>10,058 B</code>) are 0-import verifiers/solvers. <a href="https://pypi.org/project/xl-lang/">PyPI <code>xl-lang</code></a> &middot; GitHub Release <code>v2.6.0</code>; open-source code stays MIT.</p>
 
   <footer>
     Built by Romain Abdel-Aal &bull;
