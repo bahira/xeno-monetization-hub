@@ -22,7 +22,11 @@ jobs:
           mkdir -p dist
           cp index.html dist/index.html
       - name: Deploy to ShipStatic
-        if: ${{ secrets.SHIPSTATIC_TOKEN != '' }}
         env:
           SHIPSTATIC_TOKEN: ${{ secrets.SHIPSTATIC_TOKEN }}
-        run: npx -y @shipstatic/ship ./dist
+        run: |
+          if [ -z "$SHIPSTATIC_TOKEN" ]; then
+            echo "SHIPSTATIC_TOKEN not set; skipping deploy."
+            exit 0
+          fi
+          npx -y @shipstatic/ship ./dist
