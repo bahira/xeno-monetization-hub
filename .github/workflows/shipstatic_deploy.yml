@@ -26,7 +26,11 @@ jobs:
           SHIPSTATIC_TOKEN: ${{ secrets.SHIPSTATIC_TOKEN }}
         run: |
           if [ -z "$SHIPSTATIC_TOKEN" ]; then
-            echo "SHIPSTATIC_TOKEN not set; skipping deploy."
+            MSG="SHIPSTATIC_TOKEN secret is not configured; ShipStatic deploy skipped (hub Pages fallback remains required under M099)."
+            echo "::warning title=SHIPSTATIC_TOKEN missing::${MSG}"
+            if [ -n "${GITHUB_STEP_SUMMARY:-}" ]; then
+              printf '### ShipStatic Deploy Skipped\n\n> **Warning:** %s\n' "$MSG" >> "$GITHUB_STEP_SUMMARY"
+            fi
             exit 0
           fi
           npx -y @shipstatic/ship ./dist

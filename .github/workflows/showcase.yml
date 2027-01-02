@@ -1,11 +1,13 @@
-name: Showcase CI
+name: Showcase CI (Shift-Left & Parity)
 
 on:
   push:
     branches: ["main"]
-    paths-ignore:
-      - "**.md"
+  pull_request:
   workflow_dispatch:
+
+permissions:
+  contents: read
 
 concurrency:
   group: showcase-${{ github.ref }}
@@ -16,5 +18,61 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Verify repository structure
-        run: ls -la && test -f README.md
+
+      - uses: actions/checkout@v4
+        with:
+          repository: bahira/.github
+          path: .shift-left-tool
+
+      - name: Run Shift-Left v2.2 gate
+        run: python3 .shift-left-tool/shift_left/shift_left.py --mode ci --repo .
+
+      - name: Verify README <-> index.html parity & required B2B artifacts
+        run: |
+          python3 - <<'PY'
+          import pathlib, re, sys
+
+          errors = []
+          readme = pathlib.Path("README.md").read_text(encoding="utf-8")
+          index = pathlib.Path("index.html").read_text(encoding="utf-8")
+
+          for req in ("SLA.md", "CONSULTING-SOW-TEMPLATE.md", "LICENSE", "LICENSE-COMMERCIAL.md"):
+              if not pathlib.Path(req).is_file():
+                  errors.append(f"missing required file: {req}")
+
+          for link in ("SLA.md", "CONSULTING-SOW-TEMPLATE.md", "Dockerfile.mcp"):
+              if link not in readme:
+                  errors.append(f"README.md missing reference to {link}")
+              if link not in index:
+                  errors.append(f"index.html missing reference to {link}")
+
+          if "https://github.com/bahira/superspear/blob/main/Dockerfile.mcp" not in index:
+              errors.append("index.html missing explicit Dockerfile.mcp GitHub link")
+
+          if "v2.6.0" in index or "v2.6.0" in readme:
+              errors.append("stale v2.6.0 version string detected")
+          if re.search(r"<code>65</code>\s*thms", index):
+              errors.append("stale 65 Lean theorem count detected in index.html")
+
+          r_ver = set(re.findall(r"v2\.\d+\.\d+", readme))
+          i_ver = set(re.findall(r"v2\.\d+\.\d+", index))
+          if not r_ver or r_ver != i_ver:
+              errors.append(f"xeno-lang version mismatch README={sorted(r_ver)} index={sorted(i_ver)}")
+
+          r_thm = set(re.findall(r"`?(\d+)`?\s*(?:theorems|thms)", readme))
+          i_thm = set(re.findall(r"<code>(\d+)</code>\s*(?:theorems|thms)", index))
+          if not r_thm or r_thm != i_thm:
+              errors.append(f"Lean theorem count mismatch README={sorted(r_thm)} index={sorted(i_thm)}")
+
+          forbidden = "pull_request_" + "target"
+          for wf in pathlib.Path(".github/workflows").glob("*.yml"):
+              txt = wf.read_text(encoding="utf-8")
+              if re.search(rf"^\s*{forbidden}\s*:", txt, re.MULTILINE):
+                  errors.append(f"forbidden {forbidden} trigger in {wf}")
+
+          if errors:
+              for e in errors:
+                  print(f"FAIL: {e}", file=sys.stderr)
+              raise SystemExit(1)
+          print(f"PASS: parity verified (versions={sorted(r_ver)}, thms={sorted(r_thm)})")
+          PY
